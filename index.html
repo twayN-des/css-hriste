@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Hřiště – nauč se CSS hravě</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --cream:#FFF6E9;
+  --paper:#FFFFFF;
+  --ink:#191628;
+  --coral:#FF5A5F;
+  --blue:#3D6BFF;
+  --yellow:#FFC93C;
+  --mint:#13C28E;
+  --pink:#FF63B0;
+  --violet:#7C5CFF;
+  --muted:#6B6780;
+  --line:#191628;
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-sm:3px 3px 0 var(--ink);
+  --radius:20px;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.55;
+  overflow-x:hidden;
+  background-image:radial-gradient(var(--ink) 0.6px,transparent 0.6px);
+  background-size:22px 22px;
+  background-position:-11px -11px;
+  background-attachment:fixed;
+}
+h1,h2,h3,.display{font-family:"Bricolage Grotesque",sans-serif;line-height:1.02;letter-spacing:-.02em}
+
+/* ============ PROGRESS BAR (sticky) ============ */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:var(--cream);
+  border-bottom:3px solid var(--ink);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.topbar .logo{font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;white-space:nowrap}
+.topbar .logo span{color:var(--coral)}
+.progress-wrap{flex:1;height:16px;background:var(--paper);border:3px solid var(--ink);border-radius:20px;overflow:hidden;position:relative}
+.progress-fill{height:100%;width:0%;background:repeating-linear-gradient(45deg,var(--mint),var(--mint) 10px,#0fae7f 10px,#0fae7f 20px);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.xp{font-weight:800;font-size:13px;min-width:42px;text-align:right}
+
+/* ============ LAYOUT ============ */
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+section{padding:34px 0}
+
+/* ============ HERO ============ */
+.hero{position:relative;text-align:center;padding:46px 0 26px}
+.hero h1{font-size:clamp(44px,15vw,86px);font-weight:800}
+.hero h1 .c1{color:var(--coral)}
+.hero h1 .c2{color:var(--blue)}
+.hero h1 .c3{color:var(--mint)}
+.hero .tag{display:inline-block;margin:8px 0 4px;background:var(--yellow);border:3px solid var(--ink);border-radius:40px;padding:5px 16px;font-weight:700;font-size:14px;transform:rotate(-2deg);box-shadow:var(--shadow-sm)}
+.hero p.lead{max-width:480px;margin:18px auto 0;font-size:17px;color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:16px;padding:15px 26px;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;box-shadow:var(--shadow);cursor:pointer;text-decoration:none;transition:transform .1s,box-shadow .1s}
+.cta:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+
+.floaties span{position:absolute;font-family:"Bricolage Grotesque";font-weight:800;border:3px solid var(--ink);border-radius:12px;padding:4px 10px;font-size:14px;box-shadow:var(--shadow-sm);pointer-events:none}
+.floaties .f1{top:6px;left:0;background:var(--mint);color:#fff;transform:rotate(-8deg)}
+.floaties .f2{top:64px;right:-2px;background:var(--violet);color:#fff;transform:rotate(7deg)}
+.floaties .f3{top:150px;left:-2px;background:var(--pink);color:#fff;transform:rotate(5deg)}
+.floaties .f4{top:150px;right:0;background:var(--blue);color:#fff;transform:rotate(-6deg)}
+@media(min-width:560px){.floaties span{font-size:16px}}
+
+/* ============ LESSON CARD ============ */
+.lesson{background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:26px;overflow:hidden}
+.lesson-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:3px solid var(--ink)}
+.badge{flex-shrink:0;width:42px;height:42px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:12px;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;color:#fff}
+.lesson-head h2{font-size:21px;font-weight:800}
+.lesson-body{padding:16px 18px 20px}
+.lesson-body > p{margin-bottom:10px;font-size:15.5px}
+.lesson-body strong{color:var(--ink)}
+.hl{background:var(--yellow);padding:0 4px;border-radius:4px;font-weight:600}
+
+/* color theming per lesson */
+.l1 .badge{background:var(--coral)} .l1 .lesson-head{background:#fff0f0}
+.l2 .badge{background:var(--blue)} .l2 .lesson-head{background:#eef2ff}
+.l3 .badge{background:var(--mint)} .l3 .lesson-head{background:#e9fbf4}
+.l4 .badge{background:var(--violet)} .l4 .lesson-head{background:#f1ecff}
+.l5 .badge{background:var(--pink)} .l5 .lesson-head{background:#fff0f8}
+.l6 .badge{background:var(--yellow);color:var(--ink)} .l6 .lesson-head{background:#fff8e3}
+.l7 .badge{background:#0fb5c9} .l7 .lesson-head{background:#e6fbff}
+.l8 .badge{background:var(--coral)} .l8 .lesson-head{background:#fff0f0}
+.l9 .badge{background:var(--blue)} .l9 .lesson-head{background:#eef2ff}
+
+/* ============ CODE OUTPUT ============ */
+.code{font-family:var(--mono);background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre;margin-top:12px}
+.code .sel{color:#FFC93C}
+.code .prop{color:#63b3ff}
+.code .val{color:#5ee6a8}
+.code .com{color:#8b86a5}
+
+/* ============ CONTROLS ============ */
+.controls{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:6px}
+.ctrl label .num{font-family:var(--mono);background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:0 8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:14px;background:var(--cream);border:3px solid var(--ink);border-radius:20px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--coral);border:3px solid var(--ink);cursor:pointer;box-shadow:var(--shadow-sm)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--coral);border:3px solid var(--ink);cursor:pointer}
+.l2 input[type=range]::-webkit-slider-thumb{background:var(--blue)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{font-family:var(--mono);font-size:13px;font-weight:600;background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer;min-height:44px;transition:transform .08s,box-shadow .08s;box-shadow:var(--shadow-sm)}
+.chip:active{transform:translate(3px,3px);box-shadow:none}
+.chip.on{background:var(--blue);color:#fff}
+.chip-grp{margin-top:12px}
+.chip-grp .lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+
+/* ============ STAGE (live preview) ============ */
+.stage{margin-top:14px;background:var(--cream);border:3px dashed var(--ink);border-radius:14px;padding:18px;display:grid;place-items:center;min-height:150px;position:relative}
+
+/* box model demo */
+#bmMargin{background:#ffd5d5;border:2px dashed #ff5a5f;padding:0;display:inline-block}
+#bmBorder{background:var(--ink)}
+#bmPadding{background:#cfe0ff;display:inline-block}
+#bmContent{background:var(--blue);color:#fff;font-weight:800;font-family:"Bricolage Grotesque";display:grid;place-items:center;min-width:60px;min-height:40px;border-radius:4px}
+
+/* flexbox demo */
+#flexBox{width:100%;min-height:120px;background:#eef2ff;border:2px solid var(--blue);border-radius:8px;display:flex;gap:8px;padding:8px;transition:all .3s}
+#flexBox .fi{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Bricolage Grotesque";border:2px solid var(--ink)}
+#flexBox .fi:nth-child(1){background:var(--coral)}
+#flexBox .fi:nth-child(2){background:var(--mint)}
+#flexBox .fi:nth-child(3){background:var(--violet)}
+
+/* color mixer */
+#swatch{width:120px;height:120px;border-radius:18px;border:3px solid var(--ink);box-shadow:var(--shadow-sm);transition:background .15s}
+
+/* transform playground */
+#tfBox{width:90px;height:90px;background:var(--pink);border:3px solid var(--ink);display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Bricolage Grotesque";transition:transform .2s}
+
+/* selector demo */
+#selList{display:flex;flex-direction:column;gap:8px;width:100%}
+#selList .row{padding:10px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:600;transition:all .2s}
+#selList .row.hit{background:var(--yellow);transform:translateX(6px)}
+
+/* done toggle */
+.done-btn{margin-top:16px;width:100%;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:13px;font-family:"Bricolage Grotesque";font-weight:800;font-size:16px;cursor:pointer;box-shadow:var(--shadow-sm);transition:transform .08s,box-shadow .08s;min-height:48px}
+.done-btn:active{transform:translate(3px,3px);box-shadow:none}
+.done-btn.done{background:var(--mint);color:#fff}
+
+/* ============ QUIZ ============ */
+.quiz-card{background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--coral);padding:22px 18px}
+.quiz-card h2{color:#fff;font-size:26px;margin-bottom:4px}
+.quiz-card .qsub{color:#bdb8d4;font-size:14px;margin-bottom:18px}
+.q{margin-bottom:20px}
+.q .qt{font-weight:700;font-size:16px;margin-bottom:10px}
+.q .opt{display:block;width:100%;text-align:left;background:#26223b;color:#fff;border:3px solid #3a3556;border-radius:12px;padding:13px 14px;margin-bottom:8px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:48px;transition:all .12s}
+.q .opt:active{transform:scale(.99)}
+.q .opt.correct{background:var(--mint);border-color:#0fae7f}
+.q .opt.wrong{background:var(--coral);border-color:#d8474b}
+.q .opt:disabled{cursor:default;opacity:.95}
+.q .fb{font-size:13px;margin-top:4px;font-weight:600;min-height:18px}
+.q .fb.ok{color:var(--mint)} .q .fb.no{color:#ffb3b3}
+.quiz-score{text-align:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;margin-top:8px}
+
+/* ============ CERTIFICATE ============ */
+.cert{display:none;text-align:center;background:var(--paper);border:4px solid var(--ink);border-radius:var(--radius);box-shadow:8px 8px 0 var(--yellow);padding:28px 20px;margin-top:8px}
+.cert.show{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.cert .seal{width:70px;height:70px;margin:0 auto 10px;border-radius:50%;background:var(--yellow);border:4px solid var(--ink);display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:30px;transform:rotate(-8deg)}
+.cert h2{font-size:30px}
+.cert .nameln{margin:14px auto;max-width:320px}
+.cert .nameln input{width:100%;text-align:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;color:var(--coral);border:none;border-bottom:3px dashed var(--ink);background:transparent;padding:6px;outline:none}
+.cert p{color:var(--muted);font-size:14px}
+
+/* ============ FOOTER ============ */
+.foot{text-align:center;padding:30px 16px 50px;color:var(--muted);font-size:13px}
+
+/* ---- hover / transition demo ---- */
+#hvBtn{--dur:.3s;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:18px 32px;font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;cursor:pointer;box-shadow:var(--shadow-sm);transition:all var(--dur) ease;min-height:48px}
+#hvBtn.on{background:var(--coral);transform:scale(1.12) rotate(-3deg);border-radius:30px}
+@media(hover:hover){#hvBtn:hover{background:var(--violet)}}
+
+/* ---- grid demo ---- */
+#gridBox{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#e6fbff;border:2px solid #0fb5c9;border-radius:8px;padding:8px}
+#gridBox .gi{height:46px;border-radius:8px;border:2px solid var(--ink);display:grid;place-items:center;color:var(--ink);font-weight:800;font-family:"Bricolage Grotesque";background:#7fe6f2}
+
+/* ---- box-shadow demo ---- */
+#shBox{width:92px;height:92px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 12px rgba(0,0,0,.35)}
+
+/* ============ LIVE EDITOR ============ */
+.ed-panel{margin-top:6px}
+.ed-label{display:flex;align-items:center;gap:7px;font-family:"Bricolage Grotesque";font-weight:800;font-size:14px;margin-bottom:6px}
+.ed-tag{font-family:var(--mono);font-size:11px;background:var(--ink);color:#fff;padding:2px 8px;border-radius:6px;letter-spacing:.04em}
+.ed-tag.css{background:var(--blue)} .ed-tag.html{background:var(--coral)}
+textarea.editor{display:block;width:100%;min-height:118px;resize:vertical;font-family:var(--mono);font-size:13px;line-height:1.55;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:12px 14px;outline:none;tab-size:2;-moz-tab-size:2;white-space:pre;overflow:auto}
+textarea.editor:focus{box-shadow:0 0 0 4px var(--yellow)}
+.ed-prev-label{font-family:"Bricolage Grotesque";font-weight:800;font-size:14px;margin:16px 0 6px;display:flex;align-items:center;gap:6px;color:var(--blue)}
+.ed-prev{width:100%;height:240px;border:3px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden;box-shadow:var(--shadow-sm)}
+.ed-prev iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ed-actions .chip{box-shadow:var(--shadow-sm)}
+.ed-actions .ed-reset{background:var(--coral);color:#fff;margin-left:auto}
+
+/* ============ CHALLENGES ============ */
+.challenge-head{text-align:center;margin-bottom:16px}
+.challenge-head h2{font-size:28px}
+.challenge-head p{color:var(--muted);font-size:14px;max-width:420px;margin:4px auto 0}
+.challenge{background:var(--paper);border:3px solid var(--ink);border-radius:var(--radius);box-shadow:5px 5px 0 var(--violet);padding:16px 16px 18px;margin-bottom:18px}
+.challenge .ctask{display:flex;gap:10px;align-items:flex-start;margin-bottom:4px}
+.challenge .cnum{flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--violet);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-family:"Bricolage Grotesque";font-weight:800;font-size:14px}
+.challenge .ctask b{font-size:15.5px;line-height:1.4}
+.cprev{margin:10px 0;background:var(--cream);border:3px dashed var(--ink);border-radius:12px;min-height:110px;display:grid;place-items:center;padding:14px;overflow:hidden}
+.cctrl .btn-row{margin-top:0}
+.ccheck{width:100%;margin-top:12px;background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:12px;font-family:"Bricolage Grotesque";font-weight:800;font-size:15px;cursor:pointer;box-shadow:var(--shadow-sm);min-height:48px;transition:transform .08s,box-shadow .08s}
+.ccheck:active{transform:translate(3px,3px);box-shadow:none}
+.ccheck.solved{background:var(--mint)}
+.cfb{margin-top:8px;font-weight:700;font-size:13.5px;min-height:18px}
+.cfb.ok{color:#0fae7f}.cfb.no{color:var(--coral)}
+.cdemo{background:var(--paper);border:3px solid var(--ink);border-radius:10px;padding:14px;font-weight:800;width:100%}
+.cball{width:42px;height:42px;border-radius:50%;background:var(--coral);border:3px solid var(--ink)}
+.cflex{width:100%;height:120px;background:#fff;border:3px solid var(--ink);border-radius:10px;display:flex;justify-content:flex-start;align-items:flex-start;padding:6px}
+.csquare{width:80px;height:80px;background:var(--blue);border:3px solid var(--ink)}
+.ctag{background:var(--coral);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:10px 16px;font-weight:800}
+.cgrid{width:100%;display:grid;grid-template-columns:1fr;gap:8px}
+.cgrid .gi{height:40px;border-radius:8px;border:2px solid var(--ink);background:var(--yellow);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque"}
+
+/* confetti */
+.confetti{position:fixed;top:-20px;width:11px;height:16px;z-index:999;pointer-events:none;border-radius:2px}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+@media(min-width:560px){
+  .hero h1{font-size:86px}
+  .controls{gap:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== STICKY PROGRESS ===== -->
+<div class="topbar">
+  <div class="logo">CSS<span>·</span>Hřiště</div>
+  <div class="progress-wrap"><div class="progress-fill" id="bar"></div></div>
+  <div class="xp" id="xp">0%</div>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero wrap">
+  <div class="floaties">
+    <span class="f1">color</span>
+    <span class="f2">flex</span>
+    <span class="f3">:hover</span>
+    <span class="f4">px</span>
+  </div>
+  <h1><span class="c1">Nauč</span> <span class="c2">se</span> <span class="c3">CSS</span><br>hravě.</h1>
+  <div class="tag">★ posuvníky · ukázky naživo · kvíz ★</div>
+  <p class="lead">Žádné nudné memorování. Posouvej, klikej, míchej barvy a koukej, jak se web mění <strong>před tvýma očima</strong>. Na konci tě čeká vysvědčení 🎓</p>
+  <a href="#l1" class="cta">Jdeme na to ↓</a>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== LEKCE 1: BOX MODEL ===== -->
+  <article class="lesson l1" id="l1" data-key="box">
+    <div class="lesson-head"><div class="badge">1</div><h2>Box model</h2></div>
+    <div class="lesson-body">
+      <p>Každý prvek na stránce je <strong>obdélníková krabice</strong> složená ze čtyř vrstev. Zevnitř ven: <span class="hl">content → padding → border → margin</span>.</p>
+      <p>Tahej posuvníky a sleduj, jak krabice „dýchá":</p>
+
+      <div class="stage">
+        <div id="bmMargin"><div id="bmBorder"><div id="bmPadding"><div id="bmContent">obsah</div></div></div></div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl"><label>margin (vnější okraj) <span class="num" id="vMargin">14px</span></label><input type="range" id="rMargin" min="0" max="40" value="14"></div>
+        <div class="ctrl"><label>border (rámeček) <span class="num" id="vBorder">6px</span></label><input type="range" id="rBorder" min="0" max="20" value="6"></div>
+        <div class="ctrl"><label>padding (vnitřní odsazení) <span class="num" id="vPadding">16px</span></label><input type="range" id="rPadding" min="0" max="40" value="16"></div>
+      </div>
+
+      <div class="code" id="bmCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 2: FLEXBOX ===== -->
+  <article class="lesson l2" id="l2" data-key="flex">
+    <div class="lesson-head"><div class="badge">2</div><h2>Flexbox</h2></div>
+    <div class="lesson-body">
+      <p>Flexbox srovnává prvky <strong>do řady nebo sloupce</strong>. Pomocí dvou kouzelných slov je rozmístíš přesně tam, kam chceš.</p>
+      <p>Klikej a dívej se, jak barevné krabičky poslouchají:</p>
+
+      <div class="stage" style="display:block;padding:10px">
+        <div id="flexBox"><div class="fi">1</div><div class="fi">2</div><div class="fi">3</div></div>
+      </div>
+
+      <div class="chip-grp">
+        <div class="lbl">justify-content (hlavní osa →)</div>
+        <div class="btn-row" id="jcRow">
+          <button class="chip on" data-jc="flex-start">flex-start</button>
+          <button class="chip" data-jc="center">center</button>
+          <button class="chip" data-jc="space-between">space-between</button>
+          <button class="chip" data-jc="space-around">space-around</button>
+        </div>
+      </div>
+      <div class="chip-grp">
+        <div class="lbl">align-items (příčná osa ↓)</div>
+        <div class="btn-row" id="aiRow">
+          <button class="chip on" data-ai="flex-start">flex-start</button>
+          <button class="chip" data-ai="center">center</button>
+          <button class="chip" data-ai="flex-end">flex-end</button>
+          <button class="chip" data-ai="stretch">stretch</button>
+        </div>
+      </div>
+      <div class="chip-grp">
+        <div class="lbl">flex-direction</div>
+        <div class="btn-row" id="fdRow">
+          <button class="chip on" data-fd="row">row</button>
+          <button class="chip" data-fd="column">column</button>
+        </div>
+      </div>
+
+      <div class="code" id="flexCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 3: BARVY ===== -->
+  <article class="lesson l3" id="l3" data-key="color">
+    <div class="lesson-head"><div class="badge">3</div><h2>Barvy & RGB</h2></div>
+    <div class="lesson-body">
+      <p>Barvy v CSS se míchají ze tří složek — <strong>červené, zelené a modré</strong> (RGB), každá 0–255. Zamíchej si vlastní odstín:</p>
+
+      <div class="stage"><div id="swatch"></div></div>
+
+      <div class="controls">
+        <div class="ctrl"><label style="color:var(--coral)">🔴 červená (R) <span class="num" id="vR">61</span></label><input type="range" id="rR" min="0" max="255" value="61"></div>
+        <div class="ctrl"><label style="color:var(--mint)">🟢 zelená (G) <span class="num" id="vG">194</span></label><input type="range" id="rG" min="0" max="255" value="194"></div>
+        <div class="ctrl"><label style="color:var(--blue)">🔵 modrá (B) <span class="num" id="vB">142</span></label><input type="range" id="rB" min="0" max="255" value="142"></div>
+      </div>
+
+      <div class="code" id="colCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 4: SELEKTORY ===== -->
+  <article class="lesson l4" id="l4" data-key="sel">
+    <div class="lesson-head"><div class="badge">4</div><h2>Selektory</h2></div>
+    <div class="lesson-body">
+      <p>Selektor říká, <strong>koho stylovat</strong>. Klikni na selektor a uvidíš žlutě, na koho „ukazuje":</p>
+
+      <div class="stage" style="display:block">
+        <div id="selList">
+          <div class="row" data-tag="p" data-class="">odstavec &lt;p&gt;</div>
+          <div class="row" data-tag="p" data-class="modry">odstavec &lt;p class="modry"&gt;</div>
+          <div class="row" data-tag="h2" data-class="">nadpis &lt;h2&gt;</div>
+          <div class="row" data-tag="p" data-class="modry" data-id="hlavni">&lt;p class="modry" id="hlavni"&gt;</div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:14px">
+        <button class="chip on" data-match="all">* (vše)</button>
+        <button class="chip" data-match="p">p</button>
+        <button class="chip" data-match=".modry">.modry</button>
+        <button class="chip" data-match="#hlavni">#hlavni</button>
+      </div>
+
+      <div class="code" id="selCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 5: TRANSFORMACE ===== -->
+  <article class="lesson l5" id="l5" data-key="tf">
+    <div class="lesson-head"><div class="badge">5</div><h2>Zaoblení & transform</h2></div>
+    <div class="lesson-body">
+      <p>CSS umí prvky <strong>zaoblit, otočit i zvětšit</strong>. Hraj si s krabičkou:</p>
+
+      <div class="stage"><div id="tfBox">CSS</div></div>
+
+      <div class="controls">
+        <div class="ctrl"><label>border-radius <span class="num" id="vRad">12px</span></label><input type="range" id="rRad" min="0" max="50" value="12"></div>
+        <div class="ctrl"><label>rotate <span class="num" id="vRot">0deg</span></label><input type="range" id="rRot" min="-180" max="180" value="0"></div>
+        <div class="ctrl"><label>scale <span class="num" id="vSca">1</span></label><input type="range" id="rSca" min="50" max="150" value="100"></div>
+      </div>
+
+      <div class="code" id="tfCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 6: HOVER + TRANSITION ===== -->
+  <article class="lesson l6" id="l6" data-key="hover">
+    <div class="lesson-head"><div class="badge">6</div><h2>:hover & přechody</h2></div>
+    <div class="lesson-body">
+      <p>Pseudotřída <strong>:hover</strong> reaguje, když na prvek najedeš myší, a <strong>transition</strong> udělá změnu plynulou místo skokové.</p>
+      <p>Na mobilu <strong>klepni na tlačítko</strong> (nebo podrž prst) a posuvníkem měň, jak pomalu se mění:</p>
+
+      <div class="stage"><button id="hvBtn">Klepni na mě</button></div>
+
+      <div class="controls">
+        <div class="ctrl"><label>transition (rychlost přechodu) <span class="num" id="vDur">0.30s</span></label><input type="range" id="rDur" min="0" max="120" value="30"></div>
+      </div>
+
+      <div class="code" id="hvCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 7: GRID ===== -->
+  <article class="lesson l7" id="l7" data-key="grid">
+    <div class="lesson-head"><div class="badge">7</div><h2>Grid (mřížka)</h2></div>
+    <div class="lesson-body">
+      <p>Grid skládá prvky do <strong>mřížky</strong> — řádky i sloupce zároveň. Jednotka <span class="hl">fr</span> = poměrný díl místa. Vyber počet sloupců:</p>
+
+      <div class="stage" style="display:block">
+        <div id="gridBox">
+          <div class="gi">1</div><div class="gi">2</div><div class="gi">3</div>
+          <div class="gi">4</div><div class="gi">5</div><div class="gi">6</div>
+        </div>
+      </div>
+
+      <div class="chip-grp">
+        <div class="lbl">grid-template-columns</div>
+        <div class="btn-row" id="gcolRow">
+          <button class="chip" data-cols="1fr">1 sloupec</button>
+          <button class="chip" data-cols="1fr 1fr">2 sloupce</button>
+          <button class="chip on" data-cols="1fr 1fr 1fr">3 sloupce</button>
+        </div>
+      </div>
+      <div class="controls"><div class="ctrl"><label>gap (mezera) <span class="num" id="vGap">8px</span></label><input type="range" id="rGap" min="0" max="24" value="8"></div></div>
+
+      <div class="code" id="gridCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 8: BOX-SHADOW ===== -->
+  <article class="lesson l8" id="l8" data-key="shadow">
+    <div class="lesson-head"><div class="badge">8</div><h2>Stín (box-shadow)</h2></div>
+    <div class="lesson-body">
+      <p><strong>box-shadow</strong> přidá prvku stín. Hodnoty: posun do strany (X), dolů (Y) a rozmazání. Hraj si:</p>
+
+      <div class="stage"><div id="shBox"></div></div>
+
+      <div class="controls">
+        <div class="ctrl"><label>posun X <span class="num" id="vShX">6px</span></label><input type="range" id="rShX" min="-30" max="30" value="6"></div>
+        <div class="ctrl"><label>posun Y <span class="num" id="vShY">6px</span></label><input type="range" id="rShY" min="-30" max="30" value="6"></div>
+        <div class="ctrl"><label>rozmazání (blur) <span class="num" id="vShB">12px</span></label><input type="range" id="rShB" min="0" max="40" value="12"></div>
+      </div>
+
+      <div class="code" id="shCode"></div>
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== LEKCE 9: ŽIVÝ EDITOR ===== -->
+  <article class="lesson l9" id="l9" data-key="editor">
+    <div class="lesson-head"><div class="badge">9</div><h2>Piš si vlastní kód</h2></div>
+    <div class="lesson-body">
+      <p>Teď jsi <strong>designér ty</strong>. Piš do HTML i CSS a hned dole vidíš výsledek naživo. Měň barvy, velikosti, zaoblení… nic nerozbiješ, klidně experimentuj!</p>
+
+      <div class="ed-panel">
+        <div class="ed-label"><span class="ed-tag html">HTML</span> struktura (co tam je)</div>
+        <textarea class="editor" id="edHtml" spellcheck="false" aria-label="HTML kód"></textarea>
+      </div>
+      <div class="ed-panel">
+        <div class="ed-label"><span class="ed-tag css">CSS</span> vzhled (jak to vypadá)</div>
+        <textarea class="editor" id="edCss" spellcheck="false" aria-label="CSS kód"></textarea>
+      </div>
+
+      <div class="ed-prev-label">▶ Výsledek naživo</div>
+      <div class="ed-prev"><iframe id="edFrame" title="Náhled tvého kódu" sandbox="allow-scripts"></iframe></div>
+
+      <div class="ed-actions">
+        <button class="chip" data-preset="card">Karta</button>
+        <button class="chip" data-preset="btn">Tlačítko</button>
+        <button class="chip" data-preset="anim">Animace</button>
+        <button class="chip ed-reset" id="edReset">↺ Reset</button>
+      </div>
+
+      <button class="done-btn" data-done>✓ Mám to!</button>
+    </div>
+  </article>
+
+  <!-- ===== VÝZVY ===== -->
+  <section id="vyzvy">
+    <div class="challenge-head">
+      <h2>🧩 Výzvy</h2>
+      <p>Tady už neradíme. Dostaneš úkol — nastav správnou hodnotu a klikni <strong>Zkontrolovat</strong>.</p>
+    </div>
+    <div id="challengeBody"></div>
+  </section>
+
+  <!-- ===== KVÍZ ===== -->
+  <section style="padding-top:8px">
+    <div class="quiz-card" id="quiz">
+      <h2>🎯 Velký kvíz</h2>
+      <p class="qsub">9 otázek. Klikni na odpověď a hned uvidíš, jestli ji máš.</p>
+      <div id="quizBody"></div>
+      <div class="quiz-score" id="quizScore"></div>
+    </div>
+  </section>
+
+  <!-- ===== VYSVĚDČENÍ ===== -->
+  <section style="padding-top:0">
+    <div class="cert" id="cert">
+      <div class="seal">★</div>
+      <h2>Vysvědčení z CSS</h2>
+      <div class="nameln"><input id="certName" type="text" value="Tvoje jméno" maxlength="22" aria-label="Tvoje jméno"></div>
+      <p>úspěšně prošel/prošla CSS Hřištěm a ovládá box model, flexbox, barvy, selektory i transformace. <strong>Známka 1!</strong> 🎉</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  CSS Hřiště · vytvořeno jako hravá příprava na maturitu z CSS 💜<br>
+  <span style="font-size:11px">Tip: otevři na počítači i na mobilu — funguje všude.</span>
+</footer>
+
+<script>
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- LEKCE 1: BOX MODEL ---------- */
+function box(){
+  const m=+$('#rMargin').value,b=+$('#rBorder').value,p=+$('#rPadding').value;
+  $('#vMargin').textContent=m+'px'; $('#vBorder').textContent=b+'px'; $('#vPadding').textContent=p+'px';
+  $('#bmMargin').style.padding=m+'px';
+  $('#bmBorder').style.padding=b+'px';
+  $('#bmPadding').style.padding=p+'px';
+  $('#bmCode').innerHTML=
+    `<span class="sel">.krabice</span> {\n  <span class="prop">margin</span>: <span class="val">${m}px</span>;\n  <span class="prop">border</span>: <span class="val">${b}px solid</span>;\n  <span class="prop">padding</span>: <span class="val">${p}px</span>;\n}`;
+}
+['#rMargin','#rBorder','#rPadding'].forEach(s=>$(s).addEventListener('input',box)); box();
+
+/* ---------- LEKCE 2: FLEXBOX ---------- */
+let jc='flex-start',ai='flex-start',fd='row';
+function flex(){
+  const fb=$('#flexBox');
+  fb.style.flexDirection=fd; fb.style.justifyContent=jc; fb.style.alignItems=ai;
+  fb.querySelectorAll('.fi').forEach(el=>el.style.height = (ai==='stretch'?'auto':'46px'));
+  $('#flexCode').innerHTML=
+    `<span class="sel">.kontejner</span> {\n  <span class="prop">display</span>: <span class="val">flex</span>;\n  <span class="prop">flex-direction</span>: <span class="val">${fd}</span>;\n  <span class="prop">justify-content</span>: <span class="val">${jc}</span>;\n  <span class="prop">align-items</span>: <span class="val">${ai}</span>;\n}`;
+}
+function wire(rowSel,setter){
+  $$(rowSel+' .chip').forEach(c=>c.addEventListener('click',()=>{
+    c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on'); setter(c); flex();
+  }));
+}
+wire('#jcRow',c=>jc=c.dataset.jc);
+wire('#aiRow',c=>ai=c.dataset.ai);
+wire('#fdRow',c=>fd=c.dataset.fd);
+flex();
+
+/* ---------- LEKCE 3: BARVY ---------- */
+function hex(n){return n.toString(16).padStart(2,'0')}
+function color(){
+  const r=+$('#rR').value,g=+$('#rG').value,b=+$('#rB').value;
+  $('#vR').textContent=r;$('#vG').textContent=g;$('#vB').textContent=b;
+  const rgb=`rgb(${r}, ${g}, ${b})`;
+  $('#swatch').style.background=rgb;
+  $('#colCode').innerHTML=
+    `<span class="sel">.prvek</span> {\n  <span class="prop">background</span>: <span class="val">${rgb}</span>;\n  <span class="com">/* hex: #${hex(r)}${hex(g)}${hex(b)} */</span>\n}`;
+}
+['#rR','#rG','#rB'].forEach(s=>$(s).addEventListener('input',color)); color();
+
+/* ---------- LEKCE 4: SELEKTORY ---------- */
+function selector(match){
+  $$('#selList .row').forEach(row=>{
+    let hit=false;
+    if(match==='all')hit=true;
+    else if(match==='p')hit=row.dataset.tag==='p';
+    else if(match==='.modry')hit=row.dataset.class==='modry';
+    else if(match==='#hlavni')hit=row.dataset.id==='hlavni';
+    row.classList.toggle('hit',hit);
+  });
+  $('#selCode').innerHTML=`<span class="sel">${match}</span> {\n  <span class="prop">background</span>: <span class="val">yellow</span>;\n}`;
+}
+$$('[data-match]').forEach(c=>c.addEventListener('click',()=>{
+  $$('[data-match]').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  selector(c.dataset.match);
+}));
+selector('all');
+
+/* ---------- LEKCE 5: TRANSFORM ---------- */
+function tf(){
+  const rad=+$('#rRad').value,rot=+$('#rRot').value,sca=(+$('#rSca').value)/100;
+  $('#vRad').textContent=rad+'px';$('#vRot').textContent=rot+'deg';$('#vSca').textContent=sca.toFixed(2);
+  const box=$('#tfBox');
+  box.style.borderRadius=rad+'px';
+  box.style.transform=`rotate(${rot}deg) scale(${sca})`;
+  $('#tfCode').innerHTML=
+    `<span class="sel">.krabice</span> {\n  <span class="prop">border-radius</span>: <span class="val">${rad}px</span>;\n  <span class="prop">transform</span>: <span class="val">rotate(${rot}deg) scale(${sca.toFixed(2)})</span>;\n}`;
+}
+['#rRad','#rRot','#rSca'].forEach(s=>$(s).addEventListener('input',tf)); tf();
+
+/* generic chip selector within a container */
+function chipSel(container,onChange){
+  container.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+    container.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on'); onChange(c);
+  }));
+}
+
+/* ---------- LEKCE 6: HOVER + TRANSITION ---------- */
+const hv=$('#hvBtn');
+function hvUpd(){
+  const d=(+$('#rDur').value)/100; $('#vDur').textContent=d.toFixed(2)+'s';
+  hv.style.setProperty('--dur',d+'s');
+  $('#hvCode').innerHTML=
+    `<span class="sel">.tlacitko</span> {\n  <span class="prop">transition</span>: <span class="val">all ${d.toFixed(2)}s ease</span>;\n}\n<span class="sel">.tlacitko:hover</span> {\n  <span class="prop">background</span>: <span class="val">fialová</span>;\n  <span class="prop">transform</span>: <span class="val">scale(1.1)</span>;\n}`;
+}
+$('#rDur').addEventListener('input',hvUpd); hvUpd();
+hv.addEventListener('click',()=>hv.classList.toggle('on'));
+
+/* ---------- LEKCE 7: GRID ---------- */
+let gcols='1fr 1fr 1fr', ggap=8;
+function gridUpd(){
+  const gb=$('#gridBox'); gb.style.gridTemplateColumns=gcols; gb.style.gap=ggap+'px';
+  $('#vGap').textContent=ggap+'px';
+  $('#gridCode').innerHTML=
+    `<span class="sel">.mrizka</span> {\n  <span class="prop">display</span>: <span class="val">grid</span>;\n  <span class="prop">grid-template-columns</span>: <span class="val">${gcols}</span>;\n  <span class="prop">gap</span>: <span class="val">${ggap}px</span>;\n}`;
+}
+chipSel($('#gcolRow'),c=>{gcols=c.dataset.cols;gridUpd();});
+$('#rGap').addEventListener('input',()=>{ggap=+$('#rGap').value;gridUpd();});
+gridUpd();
+
+/* ---------- LEKCE 8: BOX-SHADOW ---------- */
+function shUpd(){
+  const x=+$('#rShX').value,y=+$('#rShY').value,bl=+$('#rShB').value;
+  $('#vShX').textContent=x+'px';$('#vShY').textContent=y+'px';$('#vShB').textContent=bl+'px';
+  $('#shBox').style.boxShadow=`${x}px ${y}px ${bl}px rgba(0,0,0,.35)`;
+  $('#shCode').innerHTML=
+    `<span class="sel">.krabice</span> {\n  <span class="prop">box-shadow</span>: <span class="val">${x}px ${y}px ${bl}px rgba(0,0,0,.35)</span>;\n}`;
+}
+['#rShX','#rShY','#rShB'].forEach(s=>$(s).addEventListener('input',shUpd)); shUpd();
+
+/* ---------- LEKCE 9: ŽIVÝ EDITOR ---------- */
+const edHtml=$('#edHtml'), edCss=$('#edCss'), edFrame=$('#edFrame');
+const edPresets={
+  start:{
+    html:`<div class="box">
+  <h2>Ahoj! 👋</h2>
+  <p>Tohle je můj první prvek.</p>
+  <button>Klikni na mě</button>
+</div>`,
+    css:`.box {
+  background: #FFC93C;
+  border: 4px solid #191628;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+}
+button {
+  margin-top: 10px;
+  background: #FF5A5F;
+  color: white;
+  border: 3px solid #191628;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}`
+  },
+  card:{
+    html:`<div class="card">
+  <div class="emoji">🍰</div>
+  <h3>Dortík</h3>
+  <p>Sladká karta z CSS.</p>
+</div>`,
+    css:`body { display: grid; place-items: center; }
+.card {
+  width: 200px;
+  background: white;
+  border: 3px solid #191628;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #FF63B0;
+  padding: 20px;
+  text-align: center;
+}
+.emoji { font-size: 46px; }
+h3 { margin: 8px 0 4px; }
+p { color: #6B6780; margin: 0; }`
+  },
+  btn:{
+    html:`<button class="cool">Najeď / klepni na mě</button>`,
+    css:`body { display: grid; place-items: center; }
+.cool {
+  background: #13C28E;
+  color: white;
+  border: 3px solid #191628;
+  border-radius: 12px;
+  padding: 16px 28px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.cool:hover {
+  background: #7C5CFF;
+  transform: scale(1.1) rotate(-3deg);
+  border-radius: 30px;
+}`
+  },
+  anim:{
+    html:`<div class="ball"></div>`,
+    css:`body { display: grid; place-items: center; }
+.ball {
+  width: 70px;
+  height: 70px;
+  background: #3D6BFF;
+  border: 4px solid #191628;
+  border-radius: 50%;
+  animation: skok 1s ease-in-out infinite;
+}
+@keyframes skok {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-40px); background: #FF5A5F; }
+}`
+  }
+};
+function edRender(){
+  edFrame.srcdoc='<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0}body{padding:18px;min-height:100%;color:#191628;font-family:system-ui,\'Segoe UI\',sans-serif}'+edCss.value+'</style></head><body>'+edHtml.value+'</body></html>';
+}
+let edTimer; function edSchedule(){clearTimeout(edTimer);edTimer=setTimeout(edRender,160);}
+edHtml.addEventListener('input',edSchedule);
+edCss.addEventListener('input',edSchedule);
+[edHtml,edCss].forEach(t=>t.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();const s=t.selectionStart,en=t.selectionEnd;
+    t.value=t.value.slice(0,s)+'  '+t.value.slice(en);t.selectionStart=t.selectionEnd=s+2;edSchedule();}
+}));
+function edLoad(p){edHtml.value=edPresets[p].html;edCss.value=edPresets[p].css;edRender();}
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>edLoad(b.dataset.preset)));
+$('#edReset').addEventListener('click',()=>edLoad('start'));
+edLoad('start');
+
+/* ---------- PROGRESS / DONE ---------- */
+const done=new Set();
+const solvedCh=new Set();
+const lessons=$$('.lesson').length;
+let quizDone=false;
+function updateProgress(){
+  const total=lessons + challenges.length + 1; // lekce + výzvy + kvíz
+  const got=done.size + solvedCh.size + (quizDone?1:0);
+  const pct=Math.round((got/total)*100);
+  $('#bar').style.width=pct+'%'; $('#xp').textContent=pct+'%';
+  if(pct===100) finish();
+}
+$$('[data-done]').forEach(btn=>{
+  const key=btn.closest('.lesson').dataset.key;
+  btn.addEventListener('click',()=>{
+    if(done.has(key)){done.delete(key);btn.classList.remove('done');btn.textContent='✓ Mám to!';}
+    else{done.add(key);btn.classList.add('done');btn.textContent='✓ Hotovo!';burst(btn);}
+    updateProgress();
+  });
+});
+
+/* ---------- VÝZVY (challenges) ---------- */
+const challenges=[
+  {
+    prompt:'Vystřeď text uvnitř krabice na <b>střed</b>.',
+    prev:'<div class="cdemo cd1" style="text-align:left">Ahoj!</div>',
+    ctrl:'<div class="btn-row cg1"><button class="chip on" data-v="left">left</button><button class="chip" data-v="center">center</button><button class="chip" data-v="right">right</button></div>',
+    hint:'zkus text-align: center.',
+    wire(card){
+      const box=card.querySelector('.cd1');
+      chipSel(card.querySelector('.cg1'),c=>box.style.textAlign=c.dataset.v);
+      card.__check=()=>box.style.textAlign==='center';
+    }
+  },
+  {
+    prompt:'Udělej z modré krabice <b>dokonalý kruh</b>.',
+    prev:'<div class="csquare cd2"></div>',
+    ctrl:'<div class="ctrl"><label>border-radius <span class="num cv2">0%</span></label><input type="range" class="cr2" min="0" max="50" value="0"></div>',
+    hint:'kruh vznikne při 50 %.',
+    wire(card){
+      const box=card.querySelector('.cd2'),r=card.querySelector('.cr2'),v=card.querySelector('.cv2');
+      r.addEventListener('input',()=>{box.style.borderRadius=r.value+'%';v.textContent=r.value+'%';});
+      card.__check=()=>+r.value===50;
+    }
+  },
+  {
+    prompt:'Schovej červený štítek tak, aby <b>úplně zmizel</b>.',
+    prev:'<div style="display:flex;gap:10px;align-items:center"><span class="ctag cd3">SMAŽ MĚ</span><span class="ctag" style="background:var(--mint)">zůstávám</span></div>',
+    ctrl:'<div class="btn-row cg3"><button class="chip on" data-v="inline-block">display: inline-block</button><button class="chip" data-v="none">display: none</button></div>',
+    hint:'co dělá display: none?',
+    wire(card){
+      const box=card.querySelector('.cd3');
+      chipSel(card.querySelector('.cg3'),c=>box.style.display=c.dataset.v);
+      card.__check=()=>box.style.display==='none';
+    }
+  },
+  {
+    prompt:'Polož míček <b>přesně doprostřed</b> hřiště — vodorovně i svisle.',
+    prev:'<div class="cflex cd4"><div class="cball"></div></div>',
+    ctrl:'<div class="lbl" style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px">justify-content</div><div class="btn-row cg4a" style="margin-bottom:10px"><button class="chip on" data-v="flex-start">start</button><button class="chip" data-v="center">center</button><button class="chip" data-v="flex-end">end</button></div><div class="lbl" style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px">align-items</div><div class="btn-row cg4b"><button class="chip on" data-v="flex-start">start</button><button class="chip" data-v="center">center</button><button class="chip" data-v="flex-end">end</button></div>',
+    hint:'obě hodnoty musí být center.',
+    wire(card){
+      const box=card.querySelector('.cd4');
+      chipSel(card.querySelector('.cg4a'),c=>box.style.justifyContent=c.dataset.v);
+      chipSel(card.querySelector('.cg4b'),c=>box.style.alignItems=c.dataset.v);
+      card.__check=()=>box.style.justifyContent==='center'&&box.style.alignItems==='center';
+    }
+  },
+  {
+    prompt:'Srovnej šest dlaždic do <b>tří sloupců</b>.',
+    prev:'<div class="cgrid cd5"><div class="gi">1</div><div class="gi">2</div><div class="gi">3</div><div class="gi">4</div><div class="gi">5</div><div class="gi">6</div></div>',
+    ctrl:'<div class="btn-row cg5"><button class="chip on" data-v="1fr">1 sloupec</button><button class="chip" data-v="1fr 1fr">2 sloupce</button><button class="chip" data-v="1fr 1fr 1fr">3 sloupce</button></div>',
+    hint:'potřebuješ tři díly: 1fr 1fr 1fr.',
+    wire(card){
+      const box=card.querySelector('.cd5');
+      chipSel(card.querySelector('.cg5'),c=>box.style.gridTemplateColumns=c.dataset.v);
+      card.__check=()=>box.style.gridTemplateColumns==='1fr 1fr 1fr';
+    }
+  },
+  {
+    prompt:'Nastav nadpisu <b>tučné písmo</b> velikosti 32px.',
+    prev:'<div class="cdemo cd6" style="font-weight:400;font-size:16px;text-align:center">NADPIS</div>',
+    ctrl:'<div class="lbl" style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px">font-weight</div><div class="btn-row cg6a" style="margin-bottom:10px"><button class="chip on" data-v="400">400</button><button class="chip" data-v="700">700 (bold)</button></div><div class="lbl" style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px">font-size</div><div class="btn-row cg6b"><button class="chip on" data-v="16">16px</button><button class="chip" data-v="24">24px</button><button class="chip" data-v="32">32px</button></div>',
+    hint:'tučné = 700 a velikost 32px.',
+    wire(card){
+      const box=card.querySelector('.cd6');
+      chipSel(card.querySelector('.cg6a'),c=>box.style.fontWeight=c.dataset.v);
+      chipSel(card.querySelector('.cg6b'),c=>box.style.fontSize=c.dataset.v+'px');
+      card.__check=()=>box.style.fontWeight==='700'&&box.style.fontSize==='32px';
+    }
+  }
+];
+const chBody=$('#challengeBody');
+challenges.forEach((c,i)=>{
+  const card=document.createElement('div');card.className='challenge';
+  card.innerHTML=
+    `<div class="ctask"><div class="cnum">${i+1}</div><div><b>${c.prompt}</b></div></div>
+     <div class="cprev">${c.prev}</div>
+     <div class="cctrl">${c.ctrl}</div>
+     <button class="ccheck">Zkontrolovat ✓</button>
+     <div class="cfb"></div>`;
+  chBody.appendChild(card);
+  c.wire(card);
+  const btn=card.querySelector('.ccheck'), fb=card.querySelector('.cfb');
+  btn.addEventListener('click',()=>{
+    if(card.__check()){
+      fb.className='cfb ok';fb.textContent='✔ Super, přesně tak!';
+      btn.classList.add('solved');btn.textContent='Vyřešeno 🎉';
+      if(!solvedCh.has(i)){solvedCh.add(i);burst(btn);updateProgress();}
+    }else{
+      fb.className='cfb no';fb.textContent='✘ Ještě ne — '+c.hint;
+    }
+  });
+});
+
+/* ---------- KVÍZ ---------- */
+const questions=[
+ {q:'Co dělá padding?',o:['Vnější okraj mezi prvky','Vnitřní odsazení uvnitř rámečku','Tloušťku písma'],a:1,
+  ok:'Přesně! Padding je prostor uvnitř, mezi obsahem a rámečkem.'},
+ {q:'Která vlastnost srovná prvky do řady a umí je vystředit?',o:['display: flex','position: absolute','float: left'],a:0,
+  ok:'Jasně – flexbox je král zarovnávání.'},
+ {q:'Jak zapíšeš červenou v RGB?',o:['rgb(0,0,255)','rgb(255,0,0)','rgb(0,255,0)'],a:1,
+  ok:'Správně, plná červená, nula zelená i modrá.'},
+ {q:'Selektor .menu vybírá…',o:['prvek s id="menu"','všechny prvky <menu>','prvky s class="menu"'],a:2,
+  ok:'Tečka = třída (class). Hashtag # by byl id.'},
+ {q:'Čím zaoblíš rohy prvku?',o:['border-radius','border-style','round'],a:0,
+  ok:'border-radius – čím vyšší hodnota, tím kulatější.'},
+ {q:'Co dělá transition?',o:['Skryje prvek','Udělá změnu vlastnosti plynulou','Otočí text'],a:1,
+  ok:'Ano! Místo skoku přejde změna pozvolna.'},
+ {q:'Která vlastnost vytvoří mřížku (2D)?',o:['display: flex','display: grid','display: block'],a:1,
+  ok:'Grid = řádky i sloupce zároveň.'},
+ {q:'Co znamená :hover?',o:['Po kliknutí','Při najetí myší','Po načtení stránky'],a:1,
+  ok:'Přesně, reaguje na najetí kurzoru nad prvek.'},
+ {q:'Jednotka rem je relativní vůči…',o:['velikosti okna','kořenovému písmu (html)','rodičovskému prvku'],a:1,
+  ok:'rem počítá od kořene; em od rodiče.'}
+];
+const qb=$('#quizBody');
+let answered=0,score=0;
+questions.forEach((it,i)=>{
+  const d=document.createElement('div');d.className='q';
+  d.innerHTML=`<div class="qt">${i+1}. ${it.q}</div>`;
+  it.o.forEach((opt,j)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=opt;
+    b.addEventListener('click',()=>{
+      if(d.dataset.locked)return; d.dataset.locked=1; answered++;
+      const opts=d.querySelectorAll('.opt');
+      opts.forEach((o,k)=>{o.disabled=true; if(k===it.a)o.classList.add('correct');});
+      const fb=document.createElement('div');fb.className='fb';
+      if(j===it.a){b.classList.add('correct');fb.className='fb ok';fb.textContent='✔ '+it.ok;score++;burst(b);}
+      else{b.classList.add('wrong');fb.className='fb no';fb.textContent='✘ Skoro! Správně je zvýrazněná možnost.';}
+      d.appendChild(fb);
+      if(answered===questions.length){
+        $('#quizScore').textContent=`Skóre: ${score} / ${questions.length} 🏆`;
+        quizDone=true;updateProgress();
+      }
+    });
+    d.appendChild(b);
+  });
+  qb.appendChild(d);
+});
+
+/* ---------- FINALE + KONFETY ---------- */
+let finished=false;
+function finish(){
+  if(finished)return;finished=true;
+  $('#cert').classList.add('show');
+  $('#cert').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  if(!reduce) confetti(120);
+}
+function confetti(n){
+  const cols=['#FF5A5F','#3D6BFF','#FFC93C','#13C28E','#FF63B0','#7C5CFF'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=cols[i%cols.length];
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    const dur=2.5+Math.random()*2, delay=Math.random()*0.6;
+    c.animate([{transform:`translateY(-20px) rotate(0)`,opacity:1},
+               {transform:`translateY(105vh) rotate(${Math.random()*720}deg)`,opacity:.9}],
+              {duration:dur*1000,delay:delay*1000,easing:'cubic-bezier(.3,.1,.5,1)'});
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),(dur+delay)*1000+100);
+  }
+}
+function burst(el){
+  if(reduce)return;
+  const r=el.getBoundingClientRect();
+  const cols=['#FF5A5F','#3D6BFF','#FFC93C','#13C28E','#FF63B0'];
+  for(let i=0;i<10;i++){
+    const c=document.createElement('div');c.className='confetti';
+    c.style.position='fixed';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top)+'px';
+    c.style.background=cols[i%cols.length];
+    const ang=Math.random()*Math.PI*2,dist=40+Math.random()*60;
+    c.animate([{transform:'translate(0,0)',opacity:1},
+               {transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px) rotate(${Math.random()*360}deg)`,opacity:0}],
+              {duration:700,easing:'ease-out'});
+    document.body.appendChild(c);setTimeout(()=>c.remove(),760);
+  }
+}
+$('#certName').addEventListener('focus',function(){if(this.value==='Tvoje jméno')this.value='';});
+</script>
+</body>
+</html>
